@@ -86,18 +86,19 @@ Keep **one consistent anchor narrator** (warm Indian male baritone `~141 Hz`, cr
 
 Use `eleven_multilingual_v2` by default (or `ELEVENLABS_MODEL_ID` override) for natural Hindi/Hinglish inflection and emotional range:
 
-| Role Tag | Voice Archetype | Stability | Similarity | Style | Speed | Post-EQ Focus |
-|---|---|---|---|---|---|---|
-| `NARRATOR` | Deep warm Indian male baritone (`~141 Hz`) | `0.50` | `0.80` | `0.30` | `0.94` | `+4.5 dB @ 150 Hz`, `-1.5 dB @ 380 Hz`, `+1.2 dB @ 2.8 kHz` |
-| `HERO` | Confident expressive young/mid male | `0.40` | `0.78` | `0.48` | `1.00` | Highpass `85 Hz`, `+2 dB @ 220 Hz`, `+2 dB @ 3 kHz` |
-| `COMEDIC` / `FRIEND` | Lighter, punchy, nimble Indian male | `0.35` | `0.75` | `0.58` | `1.05` | Highpass `100 Hz`, `+2.5 dB @ 1.8 kHz` |
-| `CHILD` | Bright youthful boy/girl voice (`240–320 Hz`) | `0.38` | `0.75` | `0.50` | `1.02` | Highpass `130 Hz`, `+2 dB @ 3.2 kHz`, soft warm shelf |
-| `FEMALE` | Warm expressive Indian female lead/mom | `0.46` | `0.80` | `0.38` | `0.96` | Highpass `110 Hz`, `+1.5 dB @ 240 Hz`, `+1.5 dB @ 5 kHz` |
-| `ELDER` | Calm, resonant, slightly weathered elder | `0.58` | `0.80` | `0.28` | `0.88` | Highpass `75 Hz`, `+3 dB @ 160 Hz`, `-1 dB @ 4 kHz` |
-| `VILLAIN` | Dark gravelly authoritative bass/baritone | `0.40` | `0.78` | `0.55` | `0.92` | Highpass `65 Hz`, `+5 dB @ 120 Hz`, `+1.5 dB @ 2.5 kHz` |
-| `CROWD` | Layered 2–3 slight offset voice takes (subtle stereo pan `L-0.4 / R+0.4`) | `0.35` | `0.70` | `0.50` | `1.03` | Band-limit `220 Hz–6 kHz`, tucked `-4 dB` |
+| Role Tag | Voice Archetype | Default Voice ID | Stability | Similarity | Style | Speed | Post-EQ Focus |
+|---|---|---|---|---|---|---|---|
+| `NARRATOR` | Deep warm Indian male baritone (`~141 Hz`) | *(user-set or library baritone)* | `0.50` | `0.80` | `0.30` | `0.94` | `+4.5 dB @ 150 Hz`, `-1.5 dB @ 380 Hz`, `+1.2 dB @ 2.8 kHz` |
+| `HERO` | Confident expressive young/mid male | *(user-set)* | `0.40` | `0.78` | `0.48` | `1.00` | Highpass `85 Hz`, `+2 dB @ 220 Hz`, `+2 dB @ 3 kHz` |
+| `COMEDIC` / `FRIEND` | Upbeat, witty young Hindi/Desi male (*Bunty - Funny Best Friend*) | **`7b9mYhmnp0y2qSH1FnBL`** | `0.35` | `0.75` | `0.58` | `1.05` | Highpass `100 Hz`, `+2.5 dB @ 1.8 kHz` |
+| `CHILD` | Bright youthful boy/girl voice (`240–320 Hz`) | *(user-set)* | `0.38` | `0.75` | `0.50` | `1.02` | Highpass `130 Hz`, `+2 dB @ 3.2 kHz`, soft warm shelf |
+| `FEMALE` | Warm expressive Indian female lead/mom | *(user-set)* | `0.46` | `0.80` | `0.38` | `0.96` | Highpass `110 Hz`, `+1.5 dB @ 240 Hz`, `+1.5 dB @ 5 kHz` |
+| `ELDER` | Calm, resonant, slightly weathered elder | *(user-set)* | `0.58` | `0.80` | `0.28` | `0.88` | Highpass `75 Hz`, `+3 dB @ 160 Hz`, `-1 dB @ 4 kHz` |
+| `VILLAIN` | Dark gravelly authoritative bass/baritone | *(user-set)* | `0.40` | `0.78` | `0.55` | `0.92` | Highpass `65 Hz`, `+5 dB @ 120 Hz`, `+1.5 dB @ 2.5 kHz` |
+| `CROWD` | Layered 2–3 slight offset voice takes (subtle stereo pan `L-0.4 / R+0.4`) | *(user-set)* | `0.35` | `0.70` | `0.50` | `1.03` | Band-limit `220 Hz–6 kHz`, tucked `-4 dB` |
 
-*Store resolved `role -> voice_id` mappings in a local `voice_cast.json` (voice IDs only, NO API key!) so recurring cartoons keep the exact same recognizable voice across episodes/parts.*
+*Store resolved `role -> voice_id` mappings in [`voice_cast.json`](./voice_cast.json) (voice IDs only, **NO API key!**) so recurring cartoons keep the exact same recognizable voice across episodes/parts. Currently saved voice:*
+- **`COMEDIC` / `FRIEND`** (and optional upbeat narrator override): **`Bunty - Funny Best Friend`** — `7b9mYhmnp0y2qSH1FnBL` (https://elevenlabs.io/voices/7b9mYhmnp0y2qSH1FnBL) — Hindi/Desi young male, witty banter-led storytelling.
 
 ### 3.3 Calling ElevenLabs `/with-timestamps` (Word-Level Karaoke Sync)
 For each tagged script line, call:

@@ -64,6 +64,7 @@ flowchart LR
 | **Format** | `1080×1920` (or `720×1280`), 30 fps, H.264 High `yuv420p` |
 | **Language** | Hindi / Hinglish (Devanagari for TTS, UPPERCASE Hinglish for captions) |
 | **Voice Engine** | ElevenLabs API via `ELEVENLABS_API_KEY` env var |
+| **Saved Cast Voice** | `COMEDIC` / `FRIEND` → **Bunty - Funny Best Friend** (`7b9mYhmnp0y2qSH1FnBL`, [`voice_cast.json`](./voice_cast.json)) |
 | **Loudness Master** | `-14.0 LUFS`, True Peak `≤ -1.0 dBFS`, LRA `3.5–5.5 LU` |
 
 ---
